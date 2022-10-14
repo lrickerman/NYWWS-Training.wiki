@@ -1,6 +1,6 @@
-## This tutorial is based on a Windows Subsystem for Linux (WSL). Examples and demonstration will be shown in Ubuntu. If you do not have a similar subsystem or terminal, or do not know what this means, please see the page on Ubuntu installation. Please note that WSL is required for this method of transfer. The other option is manual retrieval from the webpage.
+## This tutorial is based on a Windows Subsystem for Linux (WSL). Examples and demonstration will be shown in Ubuntu. If you do not have a similar subsystem or terminal, or do not know what this means, please see the page on [Ubuntu installation](https://github.com/lrickerman/NYWWS-Training/wiki/Ubuntu-installation). Please note that WSL is required for this method of transfer. The other option is manual retrieval from the webpage.
 
-### This requires use of an SSH key. If you do not have one, please see the SSH key creation page.
+### This requires use of an SSH key. If you do not have one, please see the [SSH key creation](https://github.com/lrickerman/NYWWS-Training/wiki/SSH-key-creation) page.
 
 ### **NOTE:** The following instructions will utilize personal information in examples. The fields that are personalized will be noted in _italics_ – these are all fields that will need to be changed.
 
