@@ -8,7 +8,7 @@
 
 `ssh -T -i ./.ssh/my_key 10.49.62.65 -l ionadmin <<-EOF > tmp.txt`
 
-`find /data/IR/data/analysis_output/ -type f -ctime -2 -name "*.ptrim.bam" -not -path "*block*" -print|wc -l`
+`find /data/IR/data/analysis_output/ -type f -ctime -2 -name "*.ptrim.bam" -not -path "*block*" -print`
 
 `EOF`
 
