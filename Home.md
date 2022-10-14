@@ -4,7 +4,7 @@ Click the following links to navigate to the desired page:
 
 [Ubuntu installation](https://github.com/lrickerman/NYWWS-Training/wiki/Ubuntu-installation)
 
-Manual file retrieval
+[Manual file retrieval](https://github.com/lrickerman/NYWWS-Training/wiki/Manual-file-retrieval)
 
 [SSH key creation](https://github.com/lrickerman/NYWWS-Training/wiki/SSH-key-creation)
 
