@@ -2,10 +2,10 @@ Welcome to the NYWWS-Training wiki!
 
 Click the following links to navigate to the desired page:
 
-Ubuntu installation
+[Ubuntu installation](https://github.com/lrickerman/NYWWS-Training/wiki/Ubuntu-installation)
 
 Manual file retrieval
 
-WSL preparation
+[SSH key creation](https://github.com/lrickerman/NYWWS-Training/wiki/SSH-key-creation)
 
-WSL data retrieval and transfer
+[WSL data retrieval and transfer](https://github.com/lrickerman/NYWWS-Training/wiki/WSL-data-retrieval-and-transfer)
