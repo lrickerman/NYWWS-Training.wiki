@@ -28,3 +28,5 @@ This will generate two keys, a public and private key. You can choose a location
 > ![add_ssh_key](https://user-images.githubusercontent.com/62037577/195848410-2c76d743-3755-4bae-9096-b429643d982b.png)
 
 9.	Now return to your command prompt still open and proceed to WSL data retrieval and transfer.
+
+Next page [WSL data retrieval and transfer](https://github.com/lrickerman/NYWWS-Training/wiki/WSL-data-retrieval-and-transfer)
