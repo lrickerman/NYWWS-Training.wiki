@@ -1,38 +1,25 @@
-## This tutorial is based on a Windows Subsystem for Linux (WSL). Examples and demonstration will be shown in Ubuntu. If you do not have a similar subsystem or terminal, or do not know what this means, please see Manual_guide.pdf. Please note that WSL is required for this method of transfer. The other option is manual retrieval from the webpage.
+## This tutorial is based on a Windows Subsystem for Linux (WSL). Examples and demonstration will be shown in Ubuntu. If you do not have a similar subsystem or terminal, or do not know what this means, please see the page on Ubuntu installation. Please note that WSL is required for this method of transfer. The other option is manual retrieval from the webpage.
 
-### This requires use of an SSH key. If you do not have one, you can generate one by doing the following in a terminal:
+### This requires use of an SSH key. If you do not have one, please see the SSH key creation page.
 
-`ssh-keygen -t rsa`
+### **NOTE:** The following instructions will utilize personal information in examples. The fields that are personalized will be noted in _italics_ – these are all fields that will need to be changed.
 
-You will encounter the following prompts:
+1. In your terminal, use the /path/to/id_rsa (private key), instrument IP address, and instrument username (i.e., ionadmin) to login. You will need to know how many days ago the last run finished (i.e., 2 days ago).
 
-> `Enter file in which to save the key (/home/[USER]/.ssh/id_rsa):`
+`ssh -T -i _./.ssh/my_key_ _10.49.62.65_ -l ionadmin <<-EOF`
 
-> `Enter passphrase (empty for no passphrase):`
+`find /data/IR/data/analysis_output/ -type f -ctime _-2_ -name "*.ptrim.bam" -not -path "*block*" -print|wc -l`
 
-> `Enter same passphrase again:`
+`EOF`
 
-> `Your identification has been saved in (**/path/to/id_rsa**).`
+2. This creates a file consisting of the file paths for the most recent run. You can view this by typing ‘`cat log.txt`’ if you want to make sure you found the files.
 
-> `Your public key has been saved in (_**/path/to/id_rsa.pub**_).`
+3. Next, you will download those files and store them in the tmp directory. **NOTE:** When copying data, ~10GB+ per dataset is needed.
 
-> `The key fingerprint is: …`
+`while IFS= read -r line || [[ -n "$line" ]]; do s=$(echo $line | sed "s/.*ChipLane.*\/\(.*\)_LibPrep.*/\1/"); scp -q -i _./.ssh/my_key_ ionadmin@_10.49.62.65_:"$line" /tmp/nywws/$s.ptrim.bam; done < log.txt`
+ 
+4. After the files have downloaded, you will transfer them to GCP and remove them from the tmp directory:
 
-> `The key's randomart image is: …`
+`gcloud storage cp -r /tmp/nywws/ gs://su_nywws_test_bucket/_test_`
 
-Make note of the path where the keys are saved and the names of the keys (public and private).
-
-Navigate to /path/to/id_rsa.pub (public key, italicized above).
-
-`cat id_rsa.pub`
-
-Copy the full SSH key beginning with ‘ssh-rsa’ and ending with your ‘[USER@]HOST’
-
-Ping the IP of the instrument to ensure connection. Example:
-
-`ping 10.49.62.193`
-
-Add your SSH key to the instrument (covered in Ubuntu installation).
-
-From the online dashboard after logging into the instrument, click on the little person icon in the top left and navigate to ‘My Profile’.  Click ‘+ Add SSH Key’, enter in your name and the copied ssh.pub, and click ‘Save’.
-
+`rm /tmp/nywws/*`
