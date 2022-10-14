@@ -11,4 +11,4 @@
 4.	The title bar and header should now be your username and computer in the format [USER]@[HOST]. For example, my username is lyr12 and my computer, or host, is HR19582. This will change when logged into the genexus.
 
 
-Next page  [SSH key generation](https://github.com/lrickerman/NYWWS-Training/wiki/SSH-key-generation).
+Next page  [SSH key creation](https://github.com/lrickerman/NYWWS-Training/wiki/SSH-key-creation).
