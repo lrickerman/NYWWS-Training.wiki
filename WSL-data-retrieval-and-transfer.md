@@ -2,24 +2,26 @@
 
 ### This requires use of an SSH key. If you do not have one, please see the [SSH key creation](https://github.com/lrickerman/NYWWS-Training/wiki/SSH-key-creation) page.
 
-### **NOTE:** The following instructions will utilize personal information in examples. The fields that are personalized will be noted in _italics_ – these are all fields that will need to be changed.
+### **NOTE:** The following instructions will utilize personal information in examples. The fields that are personalized will be noted in the instructions – these are all fields that will need to be changed.
 
-1. In your terminal, use the /path/to/id_rsa (private key), instrument IP address, and instrument username (i.e., ionadmin) to login. You will need to know how many days ago the last run finished (i.e., 2 days ago).
+1. In your terminal, use the path to your private SSH key (**./.ssh/my_key**), instrument IP address (**10.49.62.65**), and instrument username (i.e., ionadmin) to login. You will need to know how many days ago the last run finished (i.e., 2 days ago, **-2**).
 
-`ssh -T -i _./.ssh/my_key_ _10.49.62.65_ -l ionadmin <<-EOF`
+`ssh -T -i ./.ssh/my_key 10.49.62.65 -l ionadmin <<-EOF > tmp.txt`
 
-`find /data/IR/data/analysis_output/ -type f -ctime _-2_ -name "*.ptrim.bam" -not -path "*block*" -print|wc -l`
+`find /data/IR/data/analysis_output/ -type f -ctime -2 -name "*.ptrim.bam" -not -path "*block*" -print|wc -l`
 
 `EOF`
 
-2. This creates a file consisting of the file paths for the most recent run. You can view this by typing ‘`cat log.txt`’ if you want to make sure you found the files.
+`grep -F '/data/IR' tmp.txt > log.txt`
 
-3. Next, you will download those files and store them in the tmp directory. **NOTE:** When copying data, ~10GB+ per dataset is needed.
+2. This creates a file consisting of the file paths for the most recent run. You can view this by typing `cat log.txt` if you want to make sure you found the files.
 
-`while IFS= read -r line || [[ -n "$line" ]]; do s=$(echo $line | sed "s/.*ChipLane.*\/\(.*\)_LibPrep.*/\1/"); scp -q -i _./.ssh/my_key_ ionadmin@_10.49.62.65_:"$line" /tmp/nywws/$s.ptrim.bam; done < log.txt`
+3. Next, you will download those files using the same SSH key (**./.ssh/my_key**) and instrument IP (**10.49.62.65**) and store them in the tmp directory. **NOTE:** When copying data, ~10GB+ per dataset is needed.
+
+`while IFS= read -r line || [[ -n "$line" ]]; do s=$(echo $line | sed "s/.*ChipLane.*\/\(.*\)_LibPrep.*/\1/"); scp -q -i ./.ssh/my_key ionadmin@10.49.62.65:"$line" /tmp/nywws/$s.ptrim.bam; done < log.txt`
  
-4. After the files have downloaded, you will transfer them to GCP and remove them from the tmp directory:
+4. After the files have downloaded, you will transfer them to the GCP folder for your location (**test**) and remove them from the tmp directory:
 
-`gcloud storage cp -r /tmp/nywws/ gs://su_nywws_test_bucket/_test_`
+`gcloud storage cp -r /tmp/nywws/ gs://su_nywws_test_bucket/test`
 
 `rm /tmp/nywws/*`
