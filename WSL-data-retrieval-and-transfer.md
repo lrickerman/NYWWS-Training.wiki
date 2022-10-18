@@ -25,3 +25,5 @@
 `gcloud storage cp -r /tmp/nywws/ gs://su_nywws_test_bucket/test`
 
 `rm /tmp/nywws/*`
+
+**NOTE:** the GCP link will change - this will be updated once the new name is announced.
